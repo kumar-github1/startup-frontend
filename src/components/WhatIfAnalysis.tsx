@@ -2,9 +2,9 @@ import React, { useState, useMemo } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/Card';
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Form';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LineChart, Line, Legend } from 'recharts';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import { Scenario } from '@/types';
-import { TrendingUp, TrendingDown, Percent, DollarSign, Users, AlertTriangle } from 'lucide-react';
+import { TrendingUp, TrendingDown, Percent, Users, AlertTriangle } from 'lucide-react';
 
 interface WhatIfAnalysisProps {
   baseScenario: Scenario;

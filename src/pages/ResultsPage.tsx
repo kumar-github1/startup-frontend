@@ -25,7 +25,7 @@ export const ResultsPage = () => {
           <h1 style="color: #1f2937; margin-bottom: 10px;">${result?.scenario?.name || 'Scenario Report'}</h1>
           <p style="color: #6b7280; margin-bottom: 30px;">Generated on ${new Date().toLocaleDateString()}</p>
 
-          ${result?.validationErrors.length > 0 ? `
+          ${result?.validationErrors && result.validationErrors.length > 0 ? `
             <div style="background: #fef3cd; border: 1px solid #f59e0b; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
               <h3 style="color: #92400e; margin: 0 0 10px 0;">Validation Warnings</h3>
               <ul style="margin: 0; padding-left: 20px;">
@@ -51,12 +51,12 @@ export const ResultsPage = () => {
             <div style="border: 1px solid #e5e7eb; padding: 15px; border-radius: 5px;">
               <h4 style="margin: 0 0 5px 0; color: #374151;">Funding Rounds</h4>
               <p style="margin: 0; font-size: 20px; font-weight: bold; color: #1f2937;">
-                ${result?.capTable?.length - 1 || 0}
+                ${(result?.capTable?.length || 1) - 1}
               </p>
             </div>
           </div>
 
-          ${result?.dilutionAnalysis.length > 0 ? `
+          ${result?.dilutionAnalysis && result.dilutionAnalysis.length > 0 ? `
             <h2 style="color: #1f2937; margin: 30px 0 15px 0;">Founder Dilution Analysis</h2>
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
               <thead>
@@ -86,9 +86,9 @@ export const ResultsPage = () => {
       const options = {
         margin: 1,
         filename: `${result?.scenario?.name || 'scenario'}-report.pdf`,
-        image: { type: 'jpeg', quality: 0.98 },
+        image: { type: 'jpeg' as const, quality: 0.98 },
         html2canvas: { scale: 2 },
-        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' as const }
       };
 
       await html2pdf().set(options).from(element).save();

@@ -10,8 +10,6 @@ import {
   PieChart,
   Pie,
   Cell,
-  BarChart,
-  Bar,
 } from 'recharts';
 import { CapTableSnapshot } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle } from './Card';

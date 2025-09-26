@@ -149,7 +149,7 @@ export const ScenarioBuilder = ({
       // Clean up the data - ensure ESOP is included only if it has a poolSize > 0
       const cleanData = {
         ...data,
-        initialESOP: data.initialESOP?.poolSize > 0 ? data.initialESOP : undefined
+        initialESOP: data.initialESOP && data.initialESOP.poolSize > 0 ? data.initialESOP : undefined
       };
 
       console.log('Cleaned data being sent to API:', cleanData);
